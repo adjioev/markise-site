@@ -54,7 +54,12 @@
 <p>Markise is a Markdown editor for macOS, Windows and Linux. You write in the rendered page, in the
 plain Markdown source, or in both side by side; the file on disk is always plain Markdown that
 any other tool can read.</p>
-<p>This guide describes the second public beta, <strong>0.1.0-beta.2</strong>. New to Markise? Start with
+<p>This guide describes the third public beta, <strong>0.1.0-beta.3</strong>. New in it: tags and backlinks, the
+command palette, spell checking, folding, focus mode and session restore, subscript and
+superscript, and a new text engine (theme fonts, complex scripts, right-to-left text, colour
+emoji, input methods, screen readers). The full list is in the
+<a href="https://github.com/adjioev/markise/blob/main/docs/release/0.1.0-beta.3.md">release notes</a>.
+New to Markise? Start with
 <a href="getting-started.html">Getting started</a>, then open <strong>Help → Tutorial</strong> in the app: a hands-on tour
 in a scratch document that never touches your own files.</p>
 <h2 id='find-your-way'>Find your way</h2>
@@ -65,9 +70,12 @@ in a scratch document that never touches your own files.</p>
 <tbody>
 <tr><td>Download, install and launch Markise</td><td><a href="getting-started.html">Getting started</a></td></tr>
 <tr><td>Write and format text, tables, lists and images; find and replace</td><td><a href="editing.html">Editing</a></td></tr>
+<tr><td>Fold sections, write in focus mode, check spelling</td><td><a href="editing.html#folding">Editing</a></td></tr>
+<tr><td>Write in any script or direction, use an input method or a screen reader</td><td><a href="editing.html#languages-scripts-and-input">Editing</a></td></tr>
 <tr><td>Open a folder or an Obsidian vault, follow and create linked notes</td><td><a href="folders-and-vaults.html">Folders and vaults</a></td></tr>
-<tr><td>Look up a key or change one</td><td><a href="shortcuts.html">Keyboard shortcuts</a></td></tr>
-<tr><td>Change the look, import a CSS theme</td><td><a href="themes.html">Themes</a></td></tr>
+<tr><td>Tag notes, see which notes link here</td><td><a href="folders-and-vaults.html#tags">Folders and vaults</a></td></tr>
+<tr><td>Run any command from the keyboard; look up a key or change one</td><td><a href="shortcuts.html">Keyboard shortcuts</a></td></tr>
+<tr><td>Change the look, use a theme&#39;s fonts, import a CSS theme</td><td><a href="themes.html">Themes</a></td></tr>
 <tr><td>Write formulas and diagrams</td><td><a href="math-and-diagrams.html">Math and diagrams</a></td></tr>
 <tr><td>Review a text with comments and suggested changes</td><td><a href="comments-and-suggestions.html">Comments and suggestions</a></td></tr>
 <tr><td>Write in a site&#39;s blocks with a block package</td><td><a href="blocks.html">Blocks</a></td></tr>
@@ -86,7 +94,7 @@ most important limits, all described in the <a href="faq.html#known-limitations"
 <ul>
 <li>The builds are not code-signed, so the first launch needs an extra step
 (<a href="getting-started.html">Getting started</a>).</li>
-<li>One document per window, no tabs, and no search across a whole folder yet.</li>
+<li>One document per window, no tabs, and no full-text search across a whole folder yet.</li>
 <li>PDF and PNG export show math and diagrams as source text; HTML export draws them.</li>
 <li>Of the Mermaid diagram types, only flowcharts and sequence diagrams are drawn.</li>
 </ul>

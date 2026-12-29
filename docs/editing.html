@@ -66,6 +66,27 @@
 and redo work across views: an edit made in the source is one undo step in the rendered view.</p>
 <p>Source Code Mode has its own preferences (line numbers, soft wrap, current-line highlight,
 visible whitespace, font size): see <a href="settings.html#source-mode">Settings</a>.</p>
+<h2 id='focus-mode'>Focus mode</h2>
+<p><strong>View → Focus Mode</strong> (<kbd>Shift+Cmd+J</kbd>, <kbd>Ctrl+Shift+J</kbd>) hides the sidebar, the
+formatting toolbar and the status bar and keeps the text in a centred column of a comfortable
+width (at most 720 points; a narrower theme column stays as it is). It works in every view and
+in full screen. <kbd>Esc</kbd> or the same command leaves it; while a dialog, the find bar or a
+popup is open, Esc closes that first.</p>
+<p>Two separate toggles in the <strong>View</strong> menu change how focus mode looks; they are remembered and
+apply only while focus mode is on:</p>
+<ul>
+<li><strong>Typewriter Scrolling:</strong> while you type or move the caret with the keyboard, its line stays
+in the middle of the window. Scrolling with the mouse or the trackpad is not pulled back.</li>
+<li><strong>Dim Other Paragraphs:</strong> every paragraph but the caret&#39;s is drawn faded. Screen readers read
+the whole document as before.</li>
+</ul>
+<h2 id='the-last-session'>The last session</h2>
+<p>When Markise quits it remembers the open folder and document with the caret, the scroll
+position and the view (Rendered, Source Code Mode or Side by Side), and reopens them at the next
+start. Files given to open at start (command line, double-click) win, a moved or deleted file
+is skipped with a notice, and unsaved drafts are not reopened this way: they come back through
+<a href="saving-and-recovery.html">recovery</a>. Turn this off in <strong>Preferences → General → Reopen the last
+folder and document at start</strong>.</p>
 <h2 id='formatting'>Formatting</h2>
 <p>Select text and use the <strong>Format</strong> menu or a shortcut, or type the Markdown yourself — writing
 <code>**word**</code> turns bold as soon as you close it.</p>
@@ -86,6 +107,12 @@ visible whitespace, font size): see <a href="settings.html#source-mode">Settings
 </tbody>
 </table></figure>
 <p>The formatting toolbar above the page offers the same commands; <strong>View → Toolbar</strong> hides it.</p>
+<p>Subscript and superscript are typed as Markdown: <code>H~2~O</code> lowers the 2 and <code>x^2^</code> raises it,
+both in a smaller size. The text between the marks may not contain spaces of any kind (write <code>\ </code> for one).
+They yield to everything else: code, math, links, web addresses, HTML, comments and suggestions,
+<code>~~strikethrough~~</code> and emphasis read exactly as without them. Two marks in one word do pair up,
+so <code>x^2+y^2</code> raises <code>2+y</code>; write <code>\^</code> or <code>\~</code> for the character itself. Preferences → Markdown
+turns each of them off.</p>
 <h2 id='headings-lists-and-quotes'>Headings, lists and quotes</h2>
 <ul>
 <li><strong>Paragraph → Heading 1–6</strong>: <kbd>Cmd+1</kbd> … <kbd>Cmd+6</kbd>; <strong>Paragraph</strong>:
@@ -94,6 +121,10 @@ visible whitespace, font size): see <a href="settings.html#source-mode">Settings
 for a quote. The <strong>Paragraph</strong> menu has the same commands.</li>
 <li><kbd>Tab</kbd> indents a list item, <kbd>Shift+Tab</kbd> outdents it, and <kbd>Enter</kbd> on an
 empty item ends the list. Click a task box to tick it.</li>
+<li>Numbered items take task boxes too: <code>1. [ ] </code> starts a numbered task, and <strong>Paragraph → Task
+List</strong> adds boxes to a numbered list and keeps its numbers.</li>
+<li>The text after a task box is plain text, whatever it starts with: <code>- [ ] # Plan</code> is a task
+named &quot;# Plan&quot;, not a heading. Lines after the first take block syntax as usual.</li>
 <li><kbd>Alt+↑</kbd> / <kbd>Alt+↓</kbd> move the current block or list item up or down.</li>
 </ul>
 <h2 id='callouts'>Callouts</h2>
@@ -126,6 +157,29 @@ that has none, use Source Code Mode, which always shows the text as written. <kb
 the start of the title, or of the body of a callout without a title, removes the tag and leaves a
 plain quote.</p>
 <p>Callouts can be nested and can sit in lists. Exports show them too: see <a href="export.html#callouts">Export</a>.</p>
+<h2 id='folding'>Folding</h2>
+<p>Fold a section to see the outline of a long document, or a long code block to see what is around
+it. Folding only changes what you see: the file stays as it is, the document is not marked as
+changed, and there is nothing to undo.</p>
+<ul>
+<li><strong>A section</strong> is a heading and everything after it up to the next heading of the same or a
+higher level. Point at a heading and a chevron shows in the margin to its left; click it to fold
+the section. A folded heading keeps its chevron, pointing right; click it again to unfold.
+Headings inside a quote, a list or a block have no chevron and fold with their section.</li>
+<li><strong>A code block</strong> of more than one line folds to its first line, with a note saying how many lines
+are hidden. Its chevron is beside the first line.</li>
+<li><strong>View → Folding</strong> has <strong>Fold</strong> and <strong>Unfold</strong> for the section or code block around the caret,
+<strong>Fold All Sections</strong> and <strong>Unfold All</strong>. Their shortcuts are in
+<a href="shortcuts.html#view-and-go">Keyboard shortcuts</a>.</li>
+<li><strong>Folded content opens when you need it</strong>: moving the caret into it, a search hit inside it, a
+click in the outline or a link to a heading inside it unfolds what hides it. Folding a section
+that holds the caret moves the caret to the end of the heading, so you never type out of sight.</li>
+<li><strong>In Source Code Mode</strong> the same folds hide the same lines, and the same chevrons show in the
+narrow space left of the text while the pointer is over the editor.</li>
+<li>Folds are kept for each document while Markise runs: open another file and come back, and they
+are as you left them. When Markise reopens your last session, the document in front gets its folds
+back too. Edits move them with the text; a heading you rewrite as text loses its fold.</li>
+</ul>
 <h2 id='tables'>Tables</h2>
 <p><strong>Paragraph → Table → Insert Table…</strong> (<kbd>Opt+Cmd+T</kbd>, <kbd>Ctrl+Shift+T</kbd> on Windows
 and Linux) asks for the size: point at the grid to pick up to 6 columns and 9 rows, or type the
@@ -151,6 +205,19 @@ lines around it so neither neighbour takes it in.</p>
 <p>Fenced code blocks (three backticks and a language name) are syntax-highlighted. Click the
 language label to change the language, or the copy button to copy the code. <strong>View → Highlight
 Code</strong> turns highlighting off for the session.</p>
+<p><strong>Paragraph → Code Block</strong> (<kbd>Opt+Cmd+C</kbd>, <kbd>Ctrl+Shift+K</kbd> on Windows and Linux)
+turns the paragraph at the caret into a code block, or the selected lines (whole lines, across
+blocks) into one. On an empty paragraph it makes an empty block and opens its language field:
+type the language, then <kbd>Enter</kbd> to write the code. In a list item or a quote the block
+stays inside it. Text with backtick fence lines gets a fence of tildes, so it stays inside. The
+same command in a code block turns it back into paragraphs. <strong>Paragraph → Math Block</strong> does the
+same with a <code>$$</code> formula block (when math blocks are on in Preferences → Markdown); a line of
+just <code>$$</code> cannot go inside one. Both are in the toolbar&#39;s More menu and the Command Palette,
+work in Source Code Mode too, and undo in one step. They are not available in a heading, a
+table, an HTML block, the front matter, after a task box, or to turn indented code (four
+spaces) back into text. A block is not turned back into text when one of its lines would then
+start another block (a fence, <code>$$</code>, an HTML tag), since that block could take in the rest of the
+document.</p>
 <h2 id='links'>Links</h2>
 <p>Links open with <kbd>Cmd</kbd>-click (<kbd>Ctrl</kbd>-click on Windows and Linux), so a plain
 click can place the caret inside the link text. Links between notes in a folder are covered in
@@ -228,6 +295,79 @@ plain text; rich text copied from other applications is not converted to Markdow
 <p><strong>Preferences → Editor</strong> controls auto-pairing of brackets and quotes (on by default),
 auto-pairing of Markdown markers, and smart punctuation (curly quotes, dashes), which is off by
 default. See <a href="settings.html#editor">Settings</a>.</p>
+<h2 id='languages-scripts-and-input'>Languages, scripts and input</h2>
+<p>The document&#39;s text is shaped and drawn with the fonts of the theme, in every view:</p>
+<ul>
+<li><strong>Bold and italic</strong> use the font&#39;s own bold and italic faces, matched by weight and style.
+A font that has no such face is drawn heavier or slanted instead.</li>
+<li><strong>Ligatures and kerning</strong> of the font are applied, so a programming font&#39;s ligatures show in
+code blocks too.</li>
+<li><strong>Any script.</strong> Arabic, Hebrew, Devanagari, Thai, Korean, Georgian and other scripts are
+shaped as the script needs. A character the theme&#39;s font lacks is taken from an installed
+font that has it; <strong>Preferences → Appearance → Font &amp; size</strong> chooses the fonts for Cyrillic,
+Greek and CJK text (see <a href="themes.html#fonts-and-size">Themes</a>).</li>
+<li><strong>Right-to-left text.</strong> A paragraph in Arabic or Hebrew runs from right to left, and a line
+that mixes directions shows each part in its own direction; the caret and the selection
+follow. The arrow keys move through the text in the order it is written (logical order), not
+across the screen.</li>
+<li><strong>Emoji</strong> are drawn in colour from the system&#39;s colour emoji font (COLRv1 fonts included).
+To draw them in the text colour instead, add <code>&quot;monocolorEmoji&quot;: true</code> to the
+<a href="settings.html#the-settings-file">settings file</a>.</li>
+<li><strong>Whole characters.</strong> The caret steps over a character as you see it: a letter with combining
+accents, a flag or an emoji sequence (a family, a skin tone) is one step.</li>
+</ul>
+<p><strong>Input methods.</strong> With an input method (Japanese, Chinese, Korean and others) the text being
+composed is shown in place in the document, underlined, and the candidate window opens at the
+caret. Committing it is one undo step; switching the view or leaving the window cancels it. In
+Source Code Mode the composition is not shown inline yet.</p>
+<p><strong>Screen readers.</strong> In the rendered view (and the rendered side of Side by Side), VoiceOver on
+macOS, and screen readers on Windows and Linux through the same accessibility interface, can
+read the document&#39;s text with its headings, paragraphs, list
+items, quotes, code, tables and links; they follow the caret and the selection as you edit, and
+can move the caret or select text themselves. Tags are read as their text, and task boxes as
+checkboxes with their state, which can be toggled. Limits: a reader moving on its own past what
+is on screen (as &quot;read all&quot; does) stops at the end of the visible part until the caret moves or
+the page scrolls; list numbers and bullets, callout titles and images&#39; descriptions are not
+read; bold, italic or code formatting is not announced; and Source Code Mode&#39;s editor does not
+offer screen readers this view of the document yet.</p>
+<p>The sidebar, menus and dialogs draw their text more simply: right-to-left names and complex
+scripts may not be shaped correctly there yet.</p>
+<h2 id='spelling'>Spelling</h2>
+<p>Misspelled words get a red wavy underline, in the rendered view and in Source Code Mode. The word
+you are typing is checked once you leave it. Right-click an underlined word for:</p>
+<ul>
+<li>up to six <strong>suggestions</strong> — choosing one replaces the word (one step to undo);</li>
+<li><strong>Add to Dictionary</strong> — the word is never flagged again, in any document. Markise keeps these
+words in its own list, <code>dictionary.txt</code> next to <code>settings.json</code>, one word per line; you can edit
+that file by hand;</li>
+<li><strong>Ignore</strong> — the word is not flagged again until you quit Markise.</li>
+</ul>
+<p>Only prose is checked: code, math, web addresses, links&#39; targets, wikilinks, tags, HTML tags,
+front matter and Markdown markers are not. Numbers, words with digits or <code>_</code>, words in capitals
+only (acronyms) and words like <code>iPhone</code> are skipped.</p>
+<p><strong>Dictionaries.</strong> Markise uses your system&#39;s spell checker and its dictionaries: on macOS the
+system&#39;s languages, on Windows the installed language packs, on Linux the Hunspell dictionaries in
+<code>/usr/share/hunspell</code> and the other usual folders (for example the <code>hunspell-en-us</code> package) or in
+<code>$DICPATH</code> (in UTF-8 or an older encoding such as KOI8-R). Markise ships no dictionaries; a
+language with no dictionary on your system is not checked. A dictionary is loaded only when a
+word in its alphabet is on screen.</p>
+<p><strong>Languages.</strong> Each word is checked in a language written in its alphabet, so notes that mix
+languages — Russian and English in one paragraph — need no setup:</p>
+<ul>
+<li>Latin letters: your system&#39;s language if it is written in Latin letters (one of your preferred
+languages in the system settings), else English;</li>
+<li>Cyrillic: your system&#39;s Cyrillic language (Ukrainian, Bulgarian, Serbian…) if you have one
+among your preferred languages, else Russian;</li>
+<li>Greek, Arabic, Hebrew, Georgian, Armenian, Devanagari, Korean and other alphabets: the first of
+your preferred languages written in it, else its main language (Greek, Arabic, Hebrew…).</li>
+</ul>
+<p>The front matter <code>lang</code> (<code>lang: de</code>, <code>lang: en-GB</code>, <code>lang: uk</code>) sets the language of the words in
+its alphabet; words in other alphabets are still checked as above. If that language has no
+dictionary on your system, the words in its alphabet are not checked. An alphabet with no
+dictionary on your system is not checked, and Chinese, Japanese and Thai are never checked.
+Suggestions come from the word&#39;s own language. Words of another language in the same alphabet —
+a German word in an English sentence — are flagged.</p>
+<p>Turn spelling off in <strong>Preferences → Editor → Check spelling as you type</strong>.</p>
 
       <p class='doc-edit'><a href='https://github.com/adjioev/markise/blob/main/docs/user/editing.md'>Edit this page on GitHub</a></p>
     </main>

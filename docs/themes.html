@@ -85,7 +85,9 @@ outline and dialogs take their colours from the theme too.</p>
 <h2 id='fonts-and-size'>Fonts and size</h2>
 <p><strong>Preferences → Appearance → Font &amp; size</strong> overrides the style&#39;s body font (with separate
 choices for Cyrillic, Greek and CJK text), base size (9–36), line height (1.0–3.0) and content
-width. Each override has a reset button that returns to the style&#39;s value. <strong>Zoom</strong> (<strong>View →
+width. Each override has a reset button that returns to the style&#39;s value. Bold and italic
+text use the chosen font&#39;s own bold and italic faces when it has them, and its ligatures and
+kerning; see <a href="editing.html#languages-scripts-and-input">Languages, scripts and input</a>. <strong>Zoom</strong> (<strong>View →
 Zoom In / Zoom Out / Actual Size</strong>) scales the whole window between 50 % and 300 %.</p>
 <h2 id='import-a-css-theme'>Import a CSS theme</h2>
 <p>Markise can import community CSS themes:</p>
@@ -118,8 +120,10 @@ with <code>@media (prefers-color-scheme)</code>, and <code>@import</code> of fil
 rules are skipped, so an imported theme can look different from the same theme in other
 editors. Some limits:</p>
 <ul>
-<li>Fonts the theme loads with <code>@font-face</code> are not loaded; an installed font with the same name
-is used instead.</li>
+<li>Fonts the theme brings with <code>@font-face</code> are loaded from the theme&#39;s folder (TrueType,
+OpenType, WOFF and WOFF2), matched by weight and style, with <code>unicode-range</code> splits;
+<code>local()</code> names an installed font. Fonts at web addresses are never downloaded: an installed
+font with the same name is used instead.</li>
 <li>Generated content (<code>::before</code> / <code>::after</code> text and icons) is not drawn.</li>
 <li><code>:has()</code> selectors and layout tied to the window width are not supported.</li>
 <li>Theme files may be up to 2 MiB each and 8 MiB together.</li>

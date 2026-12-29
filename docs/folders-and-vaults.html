@@ -59,8 +59,9 @@ sidebar. When you open a single file, its folder is used. <strong>File → Open 
 and folders (unless you turn that off in <strong>Preferences → Files &amp; Images</strong>).</p>
 <p><strong>View → Toggle Sidebar</strong> (<kbd>Shift+Cmd+L</kbd>, <kbd>Ctrl+Shift+L</kbd>) shows or hides the
 sidebar. Its activity bar switches between <strong>Files</strong>, the <strong>Outline</strong> of the current document
-(click a heading to jump to it) and <strong>Comments</strong>. The Search icon is a placeholder: search
-across a folder is not available in the beta.</p>
+(click a heading to jump to it), <strong>Comments</strong> and the folder&#39;s <strong>Tags</strong> (see <a href="#tags">Tags</a>).
+The Search icon is a placeholder: full-text search across a folder is not available in the
+beta; search by tag is.</p>
 <h2 id='the-file-tree'>The file tree</h2>
 <p>The tree lists Markdown and plain-text files (<code>.md</code>, <code>.markdown</code>, <code>.txt</code> and similar
 extensions). Hidden files and folders — names starting with a dot, such as <code>.obsidian</code> — are not
@@ -80,6 +81,9 @@ restore it. On macOS, Finder&#39;s <strong>Put Back</strong> is not available fo
 folder. Type a few letters of the name — they need not be next to each other — and press
 <kbd>Enter</kbd>. Recent files are listed first. Very large folders are searched up to their
 first 100,000 entries.</p>
+<p>Names in Cyrillic are found from Latin letters too (<code>zametki</code> finds <code>заметки.md</code>), and so is a
+name typed with the wrong keyboard layout on. Type <kbd>&gt;</kbd> first to search commands
+instead of files (the command palette; see <a href="shortcuts.html">Keyboard shortcuts</a>).</p>
 <h2 id='links-between-notes'>Links between notes</h2>
 <p>Markise understands wikilinks (<strong>Preferences → Markdown → Wikilinks</strong>, on by default):</p>
 <figure class='table-figure'><table>
@@ -118,6 +122,51 @@ links); in a plain folder it inserts a Markdown link such as <code>[Tides](Tides
 <p>Embeds of images (<code>![[photo.png]]</code>) show the image; see <a href="editing.html#images">Images</a>. Not
 supported yet: embeds of notes (<code>![[note]]</code> is shown as a link to the note, not its text) and
 block references (<code>[[note#^id]]</code> opens the note without scrolling).</p>
+<h3 id='backlinks'>Backlinks</h3>
+<p><strong>The Backlinks view</strong> (the arrow-into-a-page icon in the activity bar) lists the notes of the
+opened folder that link to the open note: wikilinks, embeds such as <code>![[Tides]]</code>, and Markdown
+links such as <code>[Tides](../Tides.md)</code>. Each linking note is listed with the line of every link
+in it. Click a line to open that note with the cursor at the link; click the note&#39;s name to
+open it at its first link. Links in code are not counted, and a note&#39;s links to itself are left
+out.</p>
+<p>With <strong>Wikilinks</strong> turned off in Preferences → Markdown, <code>[[…]]</code> is plain text, so it is not
+counted here either; Markdown links still are. If a note changed since it was read, a click
+finds the link where it is now, or opens the note at its top when the link is gone.</p>
+<p>Backlinks work in any folder, not only in vaults. They follow the files on disk: the list
+updates when a note is saved or changed by another program, not while you type. Notes larger
+than 4 MB are not read. Mentions of a note&#39;s name without a link (&quot;unlinked mentions&quot;) are not
+listed yet.</p>
+<h2 id='tags'>Tags</h2>
+<p>Label notes with tags, in the text or in the front matter:</p>
+<pre class='md-fences md-end-block' lang='markdown'><code class='language-markdown cm-s-inner' lang='markdown'>---
+tags: [project/alpha, idea]
+<span class='cm-header'>---</span>
+Notes for today. #idea #travel/2026
+</code></pre>
+<ul>
+<li><strong>In the text</strong>, a tag is <code>#</code> followed by letters, digits, <code>_</code>, <code>-</code> or <code>/</code> (any script, emoji
+too), at the start of a line or after a space or <code>(</code>. It ends at a space or punctuation, so
+<code>#idea.</code> is the tag <code>idea</code>. These are not tags: <code>#1984</code> (digits only), <code>a#b</code>, the <code>#</code> of a
+link such as <code>https://example.com/#part</code>, <code># Heading</code>, and anything in code, math or HTML.</li>
+<li><strong>In the front matter</strong>, <code>tags:</code> (or <code>tag:</code>) takes a list <code>[a, b]</code>, one item per line
+(<code>- a</code>), or names separated by commas or spaces (<code>tags: a, b</code>). A leading <code>#</code> is allowed; an
+item with a space in it is ignored.</li>
+<li><strong>Nested tags</strong> use <code>/</code>: a note tagged <code>#area/health</code> also counts for <code>area</code>.</li>
+<li>Tags ignore letter case: <code>#Idea</code> and <code>#idea</code> are the same tag.</li>
+</ul>
+<p>In the rendered view a tag is shown as a pill. The file keeps exactly what you typed. Click a tag
+to put the cursor in it; <kbd>Cmd</kbd>-click (<kbd>Ctrl</kbd>-click) it to list the notes with
+that tag.</p>
+<p><strong>The Tags view</strong> (the <code>#</code> icon in the activity bar) lists every tag of the opened folder with its
+number of notes; nested tags sit under their parent. Click a tag to see its notes, and a note to
+open it. Type in <strong>Find</strong> to narrow the list by name; <code>tag:name</code> or <code>#name</code> followed by
+<kbd>Enter</kbd> lists the notes with that tag (and with tags nested below it).</p>
+<p>The tag list follows the files on disk: it updates when a note is saved or changed by another
+program, not while you type. Notes larger than 4 MB are not read for tags.</p>
+<p>A line that starts with <code>#</code> directly followed by a word, such as <code>#idea</code>, is a tag, not a
+heading; write <code># Heading</code> (with a space) for a heading. If your notes use headings without the
+space, turn off <strong>Preferences → Markdown → Tags <span class="md-tag">#tag</span></strong>: <code>#</code> in the text is then plain text again
+(tags in front matter are still listed).</p>
 <h2 id='obsidian-vaults'>Obsidian vaults</h2>
 <p>A folder is treated as an Obsidian vault when it contains a <code>.obsidian</code> folder. Markise reads
 only <code>.obsidian/app.json</code>, and only these settings from it: the link format (wikilinks or
@@ -128,8 +177,9 @@ Changes to <code>app.json</code> are picked up while Markise runs.</p>
 Markise is an independent project; see the trademark notice at the bottom of this page.</p>
 <h2 id='background-indexing'>Background indexing</h2>
 <p>When a folder opens, Markise lists its files on a background thread, so the window stays
-responsive, and then follows changes made by other programs. The index lives in memory only;
-nothing is written to the folder.</p>
+responsive, then reads the notes for their tags and links, and then follows changes made by
+other programs. Links work as soon as the files are listed; while notes are still being read,
+the Tags and Backlinks views say so. The index lives in memory only; nothing is written to the folder.</p>
 
       <p class='doc-edit'><a href='https://github.com/adjioev/markise/blob/main/docs/user/folders-and-vaults.md'>Edit this page on GitHub</a></p>
     </main>

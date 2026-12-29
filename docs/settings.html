@@ -62,6 +62,7 @@ Source Mode, Files &amp; Images); it asks before resetting.</p>
 <tr><th>Setting</th><th>Default</th><th></th></tr>
 </thead>
 <tbody>
+<tr><td>Reopen the last folder and document at start</td><td>on</td><td>At quit Markise remembers the open folder and document with the caret, scroll position and view; the next start reopens them. Files given to open (command line, double-click) win. A file that was moved or deleted is skipped with a notice. Only files on disk are reopened: unsaved drafts stay with <a href="saving-and-recovery.html">crash recovery</a>. Off, nothing is remembered.</td></tr>
 <tr><td>Custom key bindings</td><td>none</td><td>Shows your <code>keyBinding</code> changes; see <a href="shortcuts.html#change-a-shortcut">Keyboard shortcuts</a>.</td></tr>
 <tr><td>Show word count</td><td>on</td><td>The status bar count; click it to switch between words, characters and characters without spaces.</td></tr>
 <tr><td>Check for updates automatically</td><td>not set (off)</td><td>Asked on first launch; see <a href="updates-and-privacy.html">Updates and privacy</a>.</td></tr>
@@ -77,6 +78,7 @@ Source Mode, Files &amp; Images); it asks before resetting.</p>
 <tr><td>Auto-pair Markdown syntax</td><td>off</td><td>The same for Markdown markers such as <code>**</code>.</td></tr>
 <tr><td>Smart punctuation (convert on input)</td><td>off</td><td>Straight quotes become curly quotes as you type.</td></tr>
 <tr><td>Smart dashes: -- as em dash</td><td>off</td><td>Only with smart punctuation on. Off: <code>--</code> gives an en dash and <code>---</code> an em dash.</td></tr>
+<tr><td>Check spelling as you type</td><td>on</td><td>Misspelled words get a red wavy underline (<a href="editing.html#spelling">Editing → Spelling</a>). Setting <code>editing.spellcheck</code>.</td></tr>
 </tbody>
 </table></figure>
 <h2 id='markdown'>Markdown</h2>
@@ -88,6 +90,9 @@ Source Mode, Files &amp; Images); it asks before resetting.</p>
 <tr><td>Render diagrams</td><td>on</td><td>Mermaid, sequence and flow fences are drawn; see <a href="math-and-diagrams.html">Math and diagrams</a>.</td></tr>
 <tr><td>Wikilinks</td><td>on</td><td><code>[[Note]]</code> links; see <a href="folders-and-vaults.html">Folders and vaults</a>.</td></tr>
 <tr><td>Highlight <mark>text</mark></td><td>on</td><td>Text between <code>==</code> and <code>==</code> is highlighted, in the editor and in exports. Off: the marks stay plain text. The file is never changed.</td></tr>
+<tr><td>Tags <span class="md-tag">#tag</span></td><td>on</td><td><code>#tag</code> in the text is a tag: shown as a pill and listed in the sidebar&#39;s Tags view; a line such as <code>#idea</code> is then not a heading. Off: <code>#</code> is plain text again (front-matter tags are still listed); see <a href="folders-and-vaults.html#tags">Folders and vaults</a>.</td></tr>
+<tr><td>Subscript <sub>text</sub></td><td>on</td><td><code>H~2~O</code> shows the 2 lowered and smaller, in the editor and in exports. Off: the tildes stay plain text. <code>~~text~~</code> is always strikethrough. The file is never changed.</td></tr>
+<tr><td>Superscript <sup>text</sup></td><td>on</td><td><code>x^2^</code> shows the 2 raised and smaller, in the editor and in exports. Off: the carets stay plain text. The file is never changed.</td></tr>
 <tr><td>Comments &amp; suggestions (CriticMarkup)</td><td>on</td><td>See <a href="comments-and-suggestions.html">Comments and suggestions</a>.</td></tr>
 <tr><td>Show comments</td><td>In the margin</td><td>Or &quot;As bubbles (hover to read)&quot;.</td></tr>
 <tr><td>Keep comments in exports</td><td>on</td><td>HTML and PDF keep comments.</td></tr>
@@ -160,10 +165,16 @@ found automatically. See <a href="export.html">Export</a>.</p>
 <tr><td>Linux</td><td><code>~/.config/markise/settings.json</code> (or <code>$XDG_CONFIG_HOME/markise/settings.json</code>)</td></tr>
 </tbody>
 </table></figure>
+<p>A few keys have no control in Preferences: <code>&quot;monocolorEmoji&quot;: true</code> draws emoji in the text
+colour instead of in colour (<a href="editing.html#languages-scripts-and-input">Editing</a>), and
+<code>keyBinding</code> changes shortcuts (<a href="shortcuts.html#change-a-shortcut">Keyboard shortcuts</a>). The
+<strong>View</strong> menu&#39;s <strong>Typewriter Scrolling</strong> and <strong>Dim Other Paragraphs</strong> are remembered there too
+(<code>focus</code>).</p>
 <p>You can edit it by hand while Markise is closed; changes made while it runs are read at the
 next start. Keys Markise does not know are kept. If the file cannot be read, Markise starts with
-the defaults and does not overwrite the file until you change a setting. Several running
-instances do not overwrite each other&#39;s changes.</p>
+the defaults and does not overwrite the file until you change a setting. With two Markise
+windows open, one can overwrite preferences changed in the other, so change preferences with one
+window open.</p>
 
       <p class='doc-edit'><a href='https://github.com/adjioev/markise/blob/main/docs/user/settings.md'>Edit this page on GitHub</a></p>
     </main>

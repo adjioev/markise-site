@@ -55,6 +55,16 @@
 Linux <kbd>Ctrl+Shift+/</kbd>) lists every shortcut that is in effect on your system, including
 your own changes. Its search field finds commands by name, key or common alias (&quot;bold&quot; finds
 Strong).</p>
+<p><strong>View → Command Palette…</strong> (<kbd>Shift+Cmd+P</kbd>; on Windows and Linux <kbd>Ctrl+Shift+P</kbd>)
+runs menu commands from the keyboard (all but the files of <strong>Open Recent</strong>, which Quick Open
+finds, and the palette itself). Type a few letters of its name — they need not be next to
+each other — then pick it with the arrow keys and press <kbd>Enter</kbd>. Each command shows its
+menu and its shortcut; commands that cannot run right now are greyed out. The commands you ran
+last (since Markise started) are listed first. Typing <kbd>&gt;</kbd> in Quick Open switches to
+the palette, and deleting the <kbd>&gt;</kbd> switches back.</p>
+<p>The search also finds a name typed in Cyrillic: <code>линк</code> finds Link, and a name typed with the
+Russian keyboard layout on (<code>ыекщтп</code> for &quot;strong&quot;) finds the command too. Quick Open finds file
+names the same way.</p>
 <p>The tables below list the default keys. A dash means the command has no default key; it is
 still in the menu.</p>
 <h2 id='file'>File</h2>
@@ -119,6 +129,8 @@ still in the menu.</p>
 <tr><td>Paragraph</td><td>Cmd+0</td><td>Ctrl+0</td></tr>
 <tr><td>Increase / Decrease Heading Level</td><td>Cmd+= / Cmd+-</td><td>Ctrl+= / Ctrl+-</td></tr>
 <tr><td>Quote</td><td>Alt+Cmd+Q</td><td>Ctrl+Shift+Q</td></tr>
+<tr><td>Code Block</td><td>Alt+Cmd+C</td><td>Ctrl+Shift+K</td></tr>
+<tr><td>Math Block</td><td>—</td><td>—</td></tr>
 <tr><td>Ordered List</td><td>Alt+Cmd+O</td><td>Ctrl+Shift+[</td></tr>
 <tr><td>Unordered List</td><td>Alt+Cmd+U</td><td>Ctrl+Shift+]</td></tr>
 <tr><td>Task List</td><td>Alt+Cmd+X</td><td>Ctrl+Alt+X</td></tr>
@@ -238,11 +250,17 @@ default key.</p>
 <tr><th>Command</th><th>macOS</th><th>Windows and Linux</th></tr>
 </thead>
 <tbody>
+<tr><td>Command Palette…</td><td>Shift+Cmd+P</td><td>Ctrl+Shift+P</td></tr>
 <tr><td>Source Code Mode</td><td>Cmd+/</td><td>Ctrl+/</td></tr>
 <tr><td>Side by Side</td><td>Ctrl+Cmd+/</td><td>Ctrl+Alt+/</td></tr>
 <tr><td>Toggle Sidebar</td><td>Shift+Cmd+L</td><td>Ctrl+Shift+L</td></tr>
+<tr><td>Focus Mode (Esc also leaves it)</td><td>Shift+Cmd+J</td><td>Ctrl+Shift+J</td></tr>
 <tr><td>Zoom In / Zoom Out</td><td>Shift+Cmd+= / Shift+Cmd+-</td><td>Ctrl+Shift+= / Ctrl+Shift+-</td></tr>
 <tr><td>Actual Size</td><td>Shift+Cmd+0</td><td>Ctrl+Shift+0</td></tr>
+<tr><td>Fold (section or code block at the caret)</td><td>Alt+Cmd+[</td><td>Ctrl+Shift+F</td></tr>
+<tr><td>Unfold</td><td>Alt+Cmd+]</td><td>Ctrl+Shift+G</td></tr>
+<tr><td>Fold All Sections</td><td>Ctrl+Alt+Cmd+[</td><td>Ctrl+Shift+A</td></tr>
+<tr><td>Unfold All</td><td>Ctrl+Alt+Cmd+]</td><td>Ctrl+Shift+Y</td></tr>
 <tr><td>Full Screen</td><td>Ctrl+Cmd+F</td><td>F11</td></tr>
 <tr><td>Back / Forward</td><td>Alt+Cmd+← / Alt+Cmd+→</td><td>Alt+← / Alt+→</td></tr>
 <tr><td>Keyboard Shortcuts</td><td>Shift+Cmd+/</td><td>Ctrl+Shift+/</td></tr>
@@ -255,14 +273,17 @@ default key.</p>
 </thead>
 <tbody>
 <tr><td>Word left / right</td><td>Alt+← / Alt+→</td><td>Ctrl+← / Ctrl+→</td></tr>
-<tr><td>Line start / end</td><td>Cmd+← / Cmd+→, Home / End</td><td>Home / End</td></tr>
+<tr><td>Line start / end</td><td>Cmd+← / Cmd+→, Home / End, Ctrl+A / Ctrl+E</td><td>Home / End</td></tr>
 <tr><td>Document start / end</td><td>Cmd+↑ / Cmd+↓</td><td>Ctrl+Home / Ctrl+End</td></tr>
 <tr><td>Page up / down</td><td>Page Up / Page Down</td><td>Page Up / Page Down</td></tr>
 <tr><td>Delete word backward / forward</td><td>Alt+Backspace / Alt+Delete</td><td>Ctrl+Backspace / Ctrl+Delete</td></tr>
+<tr><td>Delete forward</td><td>Delete, Ctrl+D</td><td>Delete</td></tr>
+<tr><td>Delete to line start</td><td>Cmd+Backspace</td><td>—</td></tr>
 <tr><td>Line break inside a paragraph</td><td>Shift+Return</td><td>Shift+Enter</td></tr>
 </tbody>
 </table></figure>
-<p>Every movement key with <kbd>Shift</kbd> extends the selection.</p>
+<p>Every movement key with <kbd>Shift</kbd> extends the selection, except the macOS
+<kbd>Ctrl+A</kbd> and <kbd>Ctrl+E</kbd>.</p>
 <h2 id='shortcuts-by-view'>Shortcuts by view</h2>
 <p>In Source Code Mode, and in the source pane of Side by Side, the <strong>Format</strong> and <strong>Paragraph</strong>
 commands are not available; typing, undo, selection and movement keys work as usual. Pressing
@@ -280,13 +301,16 @@ restart Markise:</p>
 </code></pre>
 <ul>
 <li>The command loses its default key; an empty string removes the key altogether.</li>
-<li>If two commands get the same key, the later entry wins.</li>
+<li>If two commands get the same key, the later entry wins. A key given to an editing command
+also takes it away from a window command that has it by default.</li>
 <li>Unknown command names, keys that cannot be read, and system keys are ignored. Reserved on
 macOS: Cmd+H, Alt+Cmd+H, Cmd+M, Cmd+Q, Cmd+,, Cmd+Tab, Cmd+` and Cmd+Space; on Windows and
 Linux: Alt+F4 and Alt+Tab.</li>
-<li>Editing and formatting commands can be changed this way. File, view and navigation commands
-(Quick Open, Close, zoom, Side by Side, Back and Forward, Keyboard Shortcuts) cannot be
-rebound yet.</li>
+<li>Editing, formatting, paragraph, table and find commands can be changed this way, and New,
+Open…, Save, Save As…, Source Code Mode and Toggle Sidebar. The other window commands keep
+their keys for now: Quick Open, Command Palette, Open Folder, Close, Preferences, Cut, Copy
+and Paste, the block and section commands, Side by Side, Focus Mode, the folding commands,
+zoom, Full Screen, Back and Forward, and Keyboard Shortcuts.</li>
 </ul>
 <p><strong>Preferences → General → Custom key bindings</strong> shows the changes in effect.</p>
 

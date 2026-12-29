@@ -56,18 +56,36 @@
 <ul>
 <li><strong>Signing:</strong> the macOS and Windows builds are not code-signed; macOS builds are not notarized
 (<a href="getting-started.html#install">Getting started</a>).</li>
-<li><strong>Documents and files:</strong> one document per window, no tabs; no search across a folder; links are
-not updated when a file is renamed.</li>
-<li><strong>Editing:</strong> paste inserts plain text (rich text is not converted to Markdown); the text being
-composed with an input method (IME) is not shown inline until it is committed; there is no
-spell checker.</li>
+<li><strong>Documents and files:</strong> one document per window, no tabs; no full-text search across a folder
+(search by tag works); links are not updated when a file is renamed.</li>
+<li><strong>Two windows:</strong> with two Markise windows open, one can overwrite preferences changed in the
+other.</li>
+<li><strong>Network drives:</strong> an unavailable network drive in the recent files can delay crash recovery
+at start.</li>
+<li><strong>Editing:</strong> paste inserts plain text (rich text is not converted to Markdown); in Source Code
+Mode the text being composed with an input method (IME) is not shown inline until it is
+committed, and real input methods were not fully checked by hand; a code fence typed in a
+compact <code>&gt;- </code> item may leave the item; typing in a single line of several megabytes is slow; the
+arrow keys move through right-to-left text in logical order; the spell
+checker has no grammar checking and checks one language per alphabet (a German word in an
+English sentence is flagged; <a href="editing.html#spelling">Editing → Spelling</a>).</li>
 <li><strong>Wikilinks:</strong> note embeds (<code>![[note]]</code>, shown as a link) and block references (<code>#^id</code>) are
 not supported; image embeds (<code>![[photo.png]]</code>) are.</li>
 <li><strong>Diagrams:</strong> of the Mermaid diagram types, only flowcharts and sequence diagrams are drawn.</li>
 <li><strong>Export:</strong> no export settings; PDF and PNG show math and diagrams as source text and use
 local images only; the Pandoc path cannot be set by hand (<a href="export.html#limitations-in-the-beta">Export</a>).</li>
-<li><strong>Themes:</strong> a subset of CSS; web fonts in themes are not loaded (<a href="themes.html#what-compatible-means">Themes</a>).</li>
-<li><strong>Shortcuts:</strong> changed in <code>settings.json</code> only; file and view commands cannot be rebound
+<li><strong>Screen readers:</strong> reading on past the visible part without moving the caret stops at its
+end; list numbers, callout titles, image descriptions and text formatting are not read;
+screen readers on Windows and Linux have not been checked by hand
+(<a href="editing.html#languages-scripts-and-input">Editing</a>).</li>
+<li><strong>Folders:</strong> backlinks list linked mentions only, not a note&#39;s name in plain text; tags and
+backlinks are read from saved files, not while you type
+(<a href="folders-and-vaults.html#backlinks">Folders and vaults</a>).</li>
+<li><strong>Themes:</strong> a subset of CSS; fonts at web addresses are not downloaded (a theme&#39;s own font
+files are loaded) (<a href="themes.html#what-compatible-means">Themes</a>).</li>
+<li><strong>Shortcuts:</strong> changed in <code>settings.json</code> only; window commands such as Quick Open, the
+Command Palette, Close, Focus Mode, folding, zoom and the block commands cannot be rebound
+yet (New, Open, Save, Source Code Mode and Toggle Sidebar can)
 (<a href="shortcuts.html#change-a-shortcut">Keyboard shortcuts</a>).</li>
 <li><strong>Updates:</strong> Markise tells you about a new version but never installs it.</li>
 <li><strong>Linux:</strong> no Flatpak and no apt repository. The AppImage and the <code>.deb</code> package are

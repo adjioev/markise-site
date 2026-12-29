@@ -72,6 +72,32 @@ without asking (it confirms once per document and destination). <strong>Include 
 whether review comments are kept (see
 <a href="comments-and-suggestions.html#in-exports">Comments and suggestions</a>).</p>
 <p>From the command line, <code>markise-cli html FILE.md -o FILE.html</code> writes the same kind of HTML.</p>
+<h2 id='command-line'>Command line</h2>
+<p><code>markise-cli html FILE.md</code> writes the styled page to standard output (<code>-o FILE.html</code> writes a
+file). Other forms:</p>
+<figure class='table-figure'><table>
+<thead>
+<tr><th>Command</th><th>Writes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>markise-cli html --fragment FILE.md</code></td><td>The page&#39;s content only (what is inside <code>#write</code>): no <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> or stylesheet; headings keep their ids and code its highlighting classes.</td></tr>
+<tr><td><code>markise-cli html --commonmark FILE.md</code></td><td>Plain CommonMark 0.31.2 as the CommonMark reference renderer (<code>cmark</code>) writes it: an HTML fragment, no classes, no heading ids, code as <code>&lt;pre&gt;&lt;code class=&quot;language-x&quot;&gt;</code> without highlighting.</td></tr>
+<tr><td><code>markise-cli html --gfm FILE.md</code></td><td>The same plus GitHub Flavored Markdown tables, task lists, strikethrough and bare-URL autolinks, as the GFM reference renderer (<code>cmark-gfm -e table -e strikethrough -e autolink -e tasklist</code>) writes them.</td></tr>
+</tbody>
+</table></figure>
+<p>With <code>--commonmark</code> every Markise extension is off: math, diagrams, highlight, subscript and
+superscript, emoji shortcodes, wikilinks, CriticMarkup, tags, callouts and alerts, <code>:::</code>
+blocks, <code>[TOC]</code>, footnotes and front matter, and also GFM tables, task lists, strikethrough
+and autolinks. Their syntax is ordinary text then; a <code>---</code> on the first line is a horizontal
+rule. Markise reads a few things differently from CommonMark even in this mode (for example,
+a line indented four spaces always starts a code block, and two blank lines end a list); the
+list is in <code>crates/markise-export/tests/conformance-expected-failures.txt</code>. Of the 652
+examples of the CommonMark 0.31.2 specification, 622 come out byte for byte as <code>cmark --unsafe</code>
+writes them.</p>
+<p>Raw HTML and links: without <code>--trusted</code>, raw HTML is written as <code>&lt;!-- raw HTML omitted --&gt;</code> and
+<code>javascript:</code>, <code>vbscript:</code>, <code>file:</code> and (except PNG, GIF, JPEG and WebP images) <code>data:</code> links
+become empty, as <code>cmark</code> does by default. <code>--trusted</code> keeps both, as <code>cmark --unsafe</code>.
+<code>--commonmark</code> and <code>--gfm</code> take only <code>-o</code>, <code>--trusted</code> and <code>--max-size</code>.</p>
 <h2 id='callouts'>Callouts</h2>
 <p><a href="editing.html#callouts">Callouts</a> export with their title and colour. In HTML a foldable one is a
 <code>&lt;details&gt;</code> element, closed or open as written. PDF and PNG show every callout open, without its
